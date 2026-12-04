@@ -353,6 +353,8 @@ export default function Dashboard({ onLogout }) {
   // EXPORT CURRENTLY FILTERED LEADS AS CSV
   
 // EXPORT CURRENTLY FILTERED LEADS AS CSV
+
+// EXPORT CURRENTLY FILTERED LEADS AS CSV
 const exportLeads = async () => {
   setExporting(true);
 
@@ -369,60 +371,55 @@ const exportLeads = async () => {
       {
         method: 'GET',
         headers: {
-          Authorization:
-            'Bearer ' + (localStorage.getItem('crm_token') || '')
+          Authorization: `Bearer ${localStorage.getItem('crm_token') || ''}`
         }
       }
     );
 
     if (!response.ok) {
       const result = await response.json().catch(() => ({}));
-
-      throw new Error(
-        result.error || 'Could not export leads. Please try again.'
-      );
+      throw new Error(result.error || 'CSV export failed.');
     }
 
-    // Read the downloaded CSV file
     const blob = await response.blob();
 
     if (!blob.size) {
-      throw new Error('The exported CSV file is empty.');
+      throw new Error('The CSV file is empty.');
     }
 
-    // Create a temporary download URL
-    const url = URL.createObjectURL(blob);
+    const csvBlob = new Blob(
+      ['\uFEFF', blob],
+      { type: 'text/csv;charset=utf-8;' }
+    );
 
+    const url = URL.createObjectURL(csvBlob);
     const link = document.createElement('a');
 
-    link.href = url;
-    link.download =
+    const filename =
       `leadflow-leads-${new Date().toISOString().slice(0, 10)}.csv`;
 
-    link.style.display = 'none';
+    link.href = url;
+    link.download = filename;
 
     document.body.appendChild(link);
-
-    // Start the download
     link.click();
-
-    // Clean up after the browser has processed the download
     link.remove();
 
-    setTimeout(() => {
+    // Release the URL after the browser has had time to process it.
+    window.setTimeout(() => {
       URL.revokeObjectURL(url);
-    }, 10000);
+    }, 15000);
 
-    showToast('Lead export downloaded successfully!');
+    showToast('CSV export started. Check your browser downloads.');
 
-  } catch (e) {
-    console.error('CSV export error:', e);
-    showToast(e.message, 'error');
-
+  } catch (error) {
+    console.error('CSV export error:', error);
+    showToast(error.message, 'error');
   } finally {
     setExporting(false);
   }
 };
+
 
 
   // DASHBOARD CALCULATIONS
