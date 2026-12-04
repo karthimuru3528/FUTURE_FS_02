@@ -351,57 +351,79 @@ export default function Dashboard({ onLogout }) {
   };
 
   // EXPORT CURRENTLY FILTERED LEADS AS CSV
-  const exportLeads = async () => {
-    setExporting(true);
+  
+// EXPORT CURRENTLY FILTERED LEADS AS CSV
+const exportLeads = async () => {
+  setExporting(true);
 
-    try {
-      const params = new URLSearchParams({
-        ...(status && { status }),
-        ...(q && { q })
-      });
+  try {
+    const params = new URLSearchParams();
 
-      const response = await fetch(
-        (import.meta.env.VITE_API_URL || '') +
-          '/api/leads/export.csv?' + params,
-        {
-          headers: {
-            Authorization:
-              'Bearer ' +
-              (localStorage.getItem('crm_token') || '')
-          }
+    if (status) params.set('status', status);
+    if (q) params.set('q', q);
+
+    const baseURL = import.meta.env.VITE_API_URL || '';
+
+    const response = await fetch(
+      `${baseURL}/api/leads/export.csv?${params.toString()}`,
+      {
+        method: 'GET',
+        headers: {
+          Authorization:
+            'Bearer ' + (localStorage.getItem('crm_token') || '')
         }
-      );
-
-      if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
-
-        throw new Error(
-          result.error || 'Could not export leads'
-        );
       }
+    );
 
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
+    if (!response.ok) {
+      const result = await response.json().catch(() => ({}));
 
-      link.href = url;
-
-      link.download =
-        `leadflow-leads-${new Date().toISOString().slice(0, 10)}.csv`;
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      URL.revokeObjectURL(url);
-
-      showToast('Lead export downloaded successfully!');
-    } catch (e) {
-      showToast(e.message, 'error');
-    } finally {
-      setExporting(false);
+      throw new Error(
+        result.error || 'Could not export leads. Please try again.'
+      );
     }
-  };
+
+    // Read the downloaded CSV file
+    const blob = await response.blob();
+
+    if (!blob.size) {
+      throw new Error('The exported CSV file is empty.');
+    }
+
+    // Create a temporary download URL
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download =
+      `leadflow-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+
+    link.style.display = 'none';
+
+    document.body.appendChild(link);
+
+    // Start the download
+    link.click();
+
+    // Clean up after the browser has processed the download
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 10000);
+
+    showToast('Lead export downloaded successfully!');
+
+  } catch (e) {
+    console.error('CSV export error:', e);
+    showToast(e.message, 'error');
+
+  } finally {
+    setExporting(false);
+  }
+};
+
 
   // DASHBOARD CALCULATIONS
   const total = stats.total || 0;
