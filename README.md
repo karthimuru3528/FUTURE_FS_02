@@ -368,9 +368,9 @@ This project demonstrates practical full-stack development skills, including fro
 
 ## 👨‍💻 Developer
 
-**Name:** YOUR_NAME
+**Name:** Karthikeyan M
 
-**GitHub Profile:** [Visit My GitHub](YOUR_GITHUB_PROFILE_URL)
+**GitHub Profile:** [Visit My GitHub](https://github.com/karthimuru3528)
 
 **Project:** LeadFlow CRM – Client Lead Management System
 
