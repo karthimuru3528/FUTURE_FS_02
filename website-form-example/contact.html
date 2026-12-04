@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contact us</title></head>
+<body>
+<h1>Contact us</h1>
+<form id="f">
+  <p><input name="name" placeholder="Your name" required></p>
+  <p><input name="email" type="email" placeholder="Email" required></p>
+  <p><input name="phone" placeholder="Phone"></p>
+  <p><textarea name="message" placeholder="How can we help?"></textarea></p>
+  <button>Send</button> <span id="out"></span>
+</form>
+<script>
+// Change to your deployed CRM URL
+const CRM_URL = 'http://localhost:5000';
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  body.source = 'contact-form';
+  const r = await fetch(CRM_URL + '/api/leads/public', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  document.getElementById('out').textContent = r.ok ? 'Thanks! We will be in touch.' : 'Something went wrong.';
+  if (r.ok) e.target.reset();
+});
+</script></body></html>
