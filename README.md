@@ -6,51 +6,53 @@ A full-stack Client Lead Management System built using React.js, Node.js, Expres
 
 ## 🌐 Live Demo
 
-**Live Website:** [Visit LeadFlow CRM](YOUR_RENDER_LIVE_URL)
+**Live Website:** [Visit LeadFlow CRM](https://future-fs-02-69e5.onrender.com/)
 
-**GitHub Repository:** [View Source Code](YOUR_GITHUB_REPOSITORY_URL)
+**GitHub Repository:** [View Source Code](https://github.com/karthimuru3528/FUTURE_FS_02.git)
 
 ---
+
+## Demo video
+
+**Demo Video:** [View Demo Video]()
 
 ## 📸 Screenshots
 
 ### 1. Dashboard
 
-<!-- Add your dashboard screenshot here -->
+
 
 ![LeadFlow CRM Dashboard](screenshots/dashboard.png)
 
 ### 2. Lead Management
 
-<!-- Add your lead management screenshot here -->
+
 
 ![Lead Management](screenshots/lead-management.png)
 
 ### 3. Analytics and Reports
 
-<!-- Add your analytics screenshot here -->
+
 
 ![Analytics Dashboard](screenshots/analytics.png)
 
 ### 4. Kanban Lead Pipeline
 
-<!-- Add your Kanban screenshot here -->
+
 
 ![Kanban Board](screenshots/kanban.png)
 
 ### 5. Follow-up Planner
 
-<!-- Add your follow-up calendar screenshot here -->
+
 
 ![Follow-up Planner](screenshots/followup-planner.png)
 
 ### 6. Admin Settings
 
-<!-- Add your admin settings screenshot here -->
+
 
 ![Admin Settings](screenshots/admin-settings.png)
-
-> **Note:** Create a `screenshots` folder in the project root and place your actual screenshots inside it using the filenames shown above.
 
 ---
 
@@ -60,9 +62,9 @@ A dedicated demo administrator account is provided for internship reviewers to a
 
 | Details | Information |
 |---|---|
-| Account Type | Demo Administrator |
-| Email | YOUR_DEMO_ADMIN_EMAIL |
-| Password | YOUR_DEMO_ADMIN_PASSWORD |
+| Account Type | Reviewer Demo |
+| Email | demo@example.com |
+| Password | demo@12345 |
 
 ### Reviewer Instructions
 
@@ -186,7 +188,6 @@ Manage leads through three stages:
 
 ## 📁 Project Structure
 
-```text
 mini-crm/
 │
 ├── client/
@@ -232,7 +233,6 @@ mini-crm/
 ├── package.json
 ├── README.md
 └── .gitignore
-```
 
 ---
 
@@ -247,27 +247,27 @@ mini-crm/
 
 ### 1. Clone the Repository
 
-```bash
+
 git clone YOUR_GITHUB_REPOSITORY_URL
-```
+
 
 ### 2. Navigate to the Project
 
-```bash
+
 cd mini-crm
-```
+
 
 ### 3. Install Dependencies
 
-```bash
+
 npm run install:all
-```
+
 
 ### 4. Configure Environment Variables
 
 Create a `.env` file inside the `server` directory.
 
-```env
+
 PORT=5000
 
 MONGO_URI=your_mongodb_connection_string
@@ -283,7 +283,7 @@ DEMO_ADMIN_EMAIL=your_demo_email
 DEMO_ADMIN_PASSWORD=your_demo_password
 
 PUBLIC_FORM_ORIGINS=your_allowed_contact_form_origin
-```
+
 
 Replace the example values with your own configuration.
 
@@ -293,23 +293,23 @@ The application automatically creates configured administrator accounts if they 
 
 ### 5. Start the Backend
 
-```bash
+
 npm run dev:server
-```
+
 
 ### 6. Start the Frontend
 
 Open another terminal:
 
-```bash
+
 npm run dev:client
-```
+
 
 ### 7. Open the Application
 
-```text
+
 http://localhost:5173
-```
+
 
 ---
 
@@ -319,15 +319,13 @@ The application is deployed using Render, with MongoDB Atlas as the database.
 
 ### Build Command
 
-```bash
+
 npm run install:all && npm run build
-```
 
 ### Start Command
 
-```bash
 npm start
-```
+
 
 ### Environment Variables
 
@@ -368,7 +366,7 @@ This project demonstrates practical full-stack development skills, including fro
 
 ## 👨‍💻 Developer
 
-**Name:** Karthikeyan M
+**Name:** **Karthikeyan M**
 
 **GitHub Profile:** [Visit My GitHub](https://github.com/karthimuru3528)
 
