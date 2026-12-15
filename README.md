@@ -14,7 +14,7 @@ A full-stack Client Lead Management System built using React.js, Node.js, Expres
 
 ## Demo video
 
-**Demo Video:** [View Demo Video](https://github.com/user-attachments/assets/3784e3ac-bef8-472d-baf0-b90b636d9a54)
+**Demo Video:** [View Demo Video](https://github.com/user-attachments/assets/4eb8212b-fd61-4766-8f96-18c2e64e95a7)
 
 ## 📸 Screenshots
 
