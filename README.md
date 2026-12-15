@@ -20,40 +20,31 @@ A full-stack Client Lead Management System built using React.js, Node.js, Expres
 
 ### 1. Dashboard
 
-
-
 ![LeadFlow CRM Dashboard](screenshots/dashboard.png)
 
 ### 2. Lead Management
-
-
 
 ![Lead Management](screenshots/lead-management.png)
 
 ### 3. Analytics and Reports
 
-
-
 ![Analytics Dashboard](screenshots/analytics.png)
 
 ### 4. Kanban Lead Pipeline
-
-
 
 ![Kanban Board](screenshots/kanban.png)
 
 ### 5. Follow-up Planner
 
-
-
 ![Follow-up Planner](screenshots/followup-planner.png)
 
 ### 6. Admin Settings
 
-
-
 ![Admin Settings](screenshots/admin-settings.png)
 
+### 7. Notification Center
+
+![Notification Center](screenshots/notifications.png)
 ---
 
 ## 🔐 Reviewer Demo Account
